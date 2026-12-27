@@ -1,0 +1,17 @@
+{
+  "name": "Studio",
+  "parts": [
+    { "kind": "label", "x": 75, "y": 30, "text": "Studio", "large": true, "colour": [242, 244, 245] },
+    { "kind": "ring", "x": 54, "y": 106, "outer": 32, "inner": 26, "value": "cpu", "colour": null },
+    { "kind": "number", "x": 35, "y": 99, "value": "cpu", "size": "small", "stands": "middle", "colour": [242, 244, 245] },
+    { "kind": "label", "x": 38, "y": 132, "text": "CPU", "large": false, "colour": [150, 156, 162] },
+    { "kind": "ring", "x": 120, "y": 106, "outer": 32, "inner": 26, "value": "gpu", "colour": null },
+    { "kind": "number", "x": 101, "y": 99, "value": "gpu", "size": "small", "stands": "middle", "colour": [242, 244, 245] },
+    { "kind": "label", "x": 105, "y": 132, "text": "GPU", "large": false, "colour": [150, 156, 162] },
+    { "kind": "ring", "x": 186, "y": 106, "outer": 32, "inner": 26, "value": "ram", "colour": null },
+    { "kind": "number", "x": 167, "y": 99, "value": "ram", "size": "small", "stands": "middle", "colour": [242, 244, 245] },
+    { "kind": "label", "x": 169, "y": 132, "text": "RAM", "large": false, "colour": [150, 156, 162] },
+    { "kind": "bar", "x": 70, "y": 166, "wide": 100, "high": 5, "value": "timer", "colour": [47, 107, 255] },
+    { "kind": "claude", "x": 91, "y": 182 }
+  ]
+}

@@ -1,0 +1,35 @@
+//! Cairn: everything Base Camp does for the Everest Max, and more, in one small tray app.
+
+pub mod actions;
+pub mod app;
+pub mod audio;
+pub mod backup;
+pub mod catalogue;
+pub mod clock;
+pub mod config;
+pub mod dash;
+pub mod device;
+pub mod dialogs;
+pub mod edges;
+pub mod feed;
+pub mod flash;
+pub mod hints;
+pub mod input;
+pub mod layout;
+pub mod lights;
+pub mod live;
+pub mod menu;
+pub mod news;
+pub mod obs;
+pub mod picture;
+pub mod presence;
+pub mod programs;
+pub mod protocol;
+pub mod registry;
+pub mod request;
+pub mod stats;
+pub mod timer;
+pub mod ui;
+pub mod watch;
+pub mod window;
+pub mod worker;

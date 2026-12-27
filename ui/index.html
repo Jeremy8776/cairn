@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Cairn</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="bar">
+  <div id="tabs" role="tablist" aria-label="Cairn">
+    <button role="tab" id="tab-light" data-tab="light" aria-controls="light">Lighting</button>
+    <button role="tab" id="tab-jobs" data-tab="jobs" aria-controls="jobs">Keys</button>
+    <button role="tab" id="tab-dial" data-tab="dial" aria-controls="dial dial-stage">Dial</button>
+    <button role="tab" id="tab-signals" data-tab="signals" aria-controls="signals">Signals</button>
+  </div>
+  <p id="status" role="status"></p>
+  <label class="plain"><span>Lights</span><input type="checkbox" class="switch" id="lights-on"></label>
+  <button class="plain" id="profile" aria-haspopup="dialog" aria-label="Profiles" aria-describedby="profile-now"><span id="profile-now"></span></button>
+  <button class="plain" id="settings" aria-haspopup="dialog" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></button>
+</header>
+
+<div id="stage">
+  <canvas id="spill" width="120" height="48" aria-hidden="true"></canvas>
+  <canvas id="keys" aria-hidden="true"></canvas>
+  <div id="dial-stage" hidden>
+    <fieldset class="needs" id="timer">
+      <label id="planned"><input type="number" id="minutes" min="1" max="600" aria-label="Minutes"><span aria-hidden="true">:00</span></label>
+      <span id="left" role="timer" hidden></span>
+    </fieldset>
+    <canvas id="face" aria-hidden="true"></canvas>
+    <fieldset class="needs" id="menus"></fieldset>
+  </div>
+</div>
+
+<main>
+  <div id="home">
+    <div id="lines">
+      <p id="error" role="alert" hidden></p>
+      <div id="sending" class="line" hidden>
+        <progress id="progress" max="100" aria-label="Sending"></progress>
+        <span class="muted">Sending a picture. Keep the keyboard plugged in.</span>
+      </div>
+    </div>
+  </div>
+
+  <section role="tabpanel" id="light" aria-labelledby="tab-light">
+    <fieldset class="needs page">
+      <div class="head">
+        <div class="title"><h1 id="effect-name"></h1><p class="muted" id="light-note"></p></div>
+        <div class="settings" id="light-settings"></div>
+      </div>
+      <div class="settings" id="painting" hidden></div>
+    </fieldset>
+  </section>
+
+  <section role="tabpanel" id="jobs" aria-labelledby="tab-jobs" hidden>
+    <fieldset class="needs page">
+      <div class="head">
+        <div class="title">
+          <h1><select id="key" class="title" aria-label="Key"><button><selectedcontent></selectedcontent></button></select></h1>
+          <p class="muted" id="key-does"></p>
+        </div>
+        <div class="line" id="key-side"></div>
+      </div>
+      <div class="line" id="find" role="status" hidden><span id="find-text"></span></div>
+      <div id="does" class="page"><div id="job"></div></div>
+      <div id="shows" class="page" hidden></div>
+    </fieldset>
+  </section>
+
+  <section role="tabpanel" id="dial" class="page" aria-labelledby="tab-dial" hidden></section>
+  <section role="tabpanel" id="signals" class="page" aria-labelledby="tab-signals" hidden></section>
+</main>
+<script>"use strict"; const DATA = /*DATA*/;</script>
+<!--SCRIPTS-->
+</body>
+</html>

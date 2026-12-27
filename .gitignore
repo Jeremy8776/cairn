@@ -1,0 +1,5 @@
+/target
+/app
+*.log
+__pycache__/
+/keep
