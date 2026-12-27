@@ -91,7 +91,6 @@ These are beside the source, and not in git:
 - `keep`: what Base Camp and Mountain leave behind and may be needed again. `keep/base-camp` has Base Camp's database, its pictures and
   the installer of version 1.9.9. `keep/dial` has Mountain's firmware 57 and the images for the dial.
 
-- `app`: where Cairn lived before.
 
 ## Firmware
 
