@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/art/banner.svg" alt="Cairn. Runs the Everest Max keyboard from the tray. The letters are keys, a dial turns, and its light runs out over the board." width="100%">
+</p>
+
 # Cairn
 
 A small Windows app for the Mountain Everest Max keyboard, in place of Base Camp. It sits in the tray, works offline
