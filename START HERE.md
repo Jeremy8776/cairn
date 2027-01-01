@@ -121,8 +121,9 @@ program on the dial, see "Firmware".
 The **Dial** tab shows them live too. Under **Dashes** you choose which one is drawn there. It does not change the page on the dial.
 When the volume changes, it shows that for a moment, as the dial does while you turn it.
 
-**Change...** beside them opens all dashes. There you choose which ones are on the dial, five at most, and in which order. **Make first** puts
-one at the front, so that it is home. It says how much room is left. What does not fit is refused with the reason, and nothing is sent.
+**Change...** beside them opens all dashes. There you choose which ones are on the dial, five at most, and in which order. Drag
+them into place, also onto the dial and off it, or use the buttons. **Make first** puts one at the front, so that it is home. It says how much
+room is left. What does not fit is refused with the reason, and nothing is sent.
 
 **A dash of your own:** choose **New dash...**, or **Copy...** to start from one of Cairn's. Add numbers, labels, bars, rings, graphs and blocks,
 and Claude's name. Drag them on the dial, or move them with the arrow keys. A label can be any text of up to 24 letters. Saved dashes are in the
@@ -199,7 +200,7 @@ Quit Cairn, then put the new build in its place and open it:
 - `src/dash/` has our own dashes on the dial: `parts.rs` is what a dash is made of, `pages.rs` those that come with Cairn and the page of the volume, `looks.rs`
   the saved ones and which are on the dial, with every check, `glass.rs` what is outside the round glass or lies over something else,
   `words.rs` texts, `film.rs` turns the figure of the Spinner with the sound, `board.rs` packs it all, `mod.rs` sends it in small parcels. In the window, `dashes.js` is the sheet with all of
-  them and `draft.js` the editor. They need our program on the dial, see `firmware/README.md`. Mountain's program ignores them. `ui/dash.js` draws them in
+  them, `arrange.js` dragging them there and `draft.js` the editor. They need our program on the dial, see `firmware/README.md`. Mountain's program ignores them. `ui/dash.js` draws them in
   the window from the same bytes.
 - `src/flash.rs` knows what is in the dial's flash. `src/app/shapes.rs` sends the figures. `tools/make-shapes.py` makes them from `tools/shapes.py`, as
   `assets/shapes.bin` and `src/dash/shapes.rs`.

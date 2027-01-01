@@ -178,7 +178,7 @@ fn data() -> serde_json::Value {
 }
 
 /// The parts of the page's script, in the order they run.
-const SCRIPTS: [&str; 19] = [
+const SCRIPTS: [&str; 20] = [
     include_str!("../ui/frames.js"),
     include_str!("../ui/light.js"),
     include_str!("../ui/app.js"),
@@ -193,6 +193,7 @@ const SCRIPTS: [&str; 19] = [
     include_str!("../ui/dash.js"),
     include_str!("../ui/face.js"),
     include_str!("../ui/dashes.js"),
+    include_str!("../ui/arrange.js"),
     include_str!("../ui/draft.js"),
     include_str!("../ui/dial.js"),
     include_str!("../ui/signals.js"),

@@ -106,6 +106,7 @@ const drawThumbs = Frames.add({
   draw: () => { for (const b of [...radios(onDial), ...radios(offDial)]) drawDial(b.firstChild, THUMB, lookOf(b.dataset.value)?.board); },
 });
 function drawGallery() {
+  if (lifted?.moving) return; // it is drawn when the small dial is let go, see arrange.js
   const fill = (host, on) => refill(host, ...looks().filter((l) => l.on === on).map((l) => {
     const b = radio(make("button", { type: "button", onclick: () => chooseDash(l.name) }, make("canvas", { ariaHidden: true }), make("span", { textContent: l.name })));
     b.dataset.value = l.name;
@@ -115,7 +116,7 @@ function drawGallery() {
   fill(offDial, false);
   dashSheet[2].hidden = offDial.hidden = !offDial.children.length;
   const { room, free } = state.dashes;
-  dashRoom.textContent = `${onNow().length} of ${MOST_ON}, with ${free} of ${room} bytes free`;
+  dashRoom.textContent = `Drag them into order. ${onNow().length} of ${MOST_ON}, with ${free} of ${room} bytes free`;
   backToOurs.hidden = same(onNow(), OURS());
   newDash.disabled = ownNow().length >= MOST_OWN;
   if (!lookOf(chosenDash)) chosenDash = looks()[0].name;

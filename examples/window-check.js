@@ -66,6 +66,32 @@
     measure("Dashes, another one first");
     for (let n = 0; n < 3; n++) await press("Later");
     expect(on() === "Overview,Load,Rings,Processor", "the order did not come back: " + on());
+    // The same by dragging: into another order, off the dial and back, and one that does not fit.
+    const small = (name) => all(".gallery button", front()).find((b) => b.textContent === name);
+    const middle = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const carry = async (name, to, held = () => {}) => {
+      const b = small(name), from = b.parentElement, [x, y] = middle(b), [to_x, to_y] = to();
+      const at = (type, clientX, clientY, on = from) => on.dispatchEvent(new PointerEvent(type, { clientX, clientY, pointerId: 1, button: 0, buttons: type === "pointerup" ? 0 : 1, bubbles: true }));
+      at("pointerdown", x, y, b); at("pointermove", (x + to_x) / 2, (y + to_y) / 2); at("pointermove", to_x, to_y);
+      held(middle(b), [to_x, to_y]);
+      at("pointerup", to_x, to_y);
+      await wait(60);
+      expect(!one(".lifted") && !all(".gallery button").some((b) => b.style.translate), name + " was not put down");
+    };
+    await carry("Processor", () => middle(small("Overview")), ([x, y], [to_x, to_y]) => {
+      expect(Math.hypot(x - to_x, y - to_y) < 12, `the small dial is not under the pointer: ${[x, y, to_x, to_y].map(Math.round)}`);
+      measure("Dashes, while one is dragged");
+    });
+    expect(on() === "Processor,Overview,Load,Rings", "dragging to the front did not work: " + on());
+    await carry("Processor", () => middle(small("Load")));
+    expect(on() === "Overview,Load,Processor,Rings", "dragging to the middle did not work: " + on());
+    await carry("Processor", () => middle(small("Rings")));
+    await carry("Rings", () => middle(small("Studio")));
+    expect(on() === "Overview,Load,Processor", "dragging off the dial did not work: " + on());
+    await carry("Rings", () => middle(small("Processor")));
+    expect(on() === "Overview,Load,Rings,Processor", "dragging onto the dial did not work: " + on());
+    await carry("Studio", () => middle(small("Overview")));
+    expect(on() === "Overview,Load,Rings,Processor" && small("Studio").parentElement === offDial, "a dash that does not fit was dragged onto the dial: " + on());
     await choose("Studio");
     expect(one("#dash-why").textContent.includes("bytes more than the dial has"), "a dash that does not fit is not refused: " + one("#dash-why").textContent);
     await choose("Rings");

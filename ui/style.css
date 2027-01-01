@@ -242,6 +242,8 @@ h2 { margin: 0; font-size: 17px; font-weight: 400; }
 .gallery button:hover { border-color: var(--line); color: var(--ink); }
 .gallery [aria-checked=true] { border-color: var(--ink); color: var(--ink); }
 .gallery canvas { display: block; width: 108px; height: 108px; }
+.gallery .lifted { position: relative; z-index: 1; background: var(--sheet); }
+.gallery:has(.lifted), .gallery .lifted { cursor: grabbing; }
 .gallery span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #dash-acts, #dash-why { min-height: var(--control); }
 #dash-why { min-height: 1.4em; }
