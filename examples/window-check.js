@@ -59,6 +59,13 @@
     await press("Earlier");
     expect(on() === "Overview,Rings,Load,Processor", "the order did not change: " + on());
     await press("Later");
+    await choose("Processor");
+    await press("Make first");
+    expect(on() === "Processor,Overview,Load,Rings", "Processor did not become the first: " + on());
+    expect(all("#dash-acts button").find((b) => b.textContent === "Make first").disabled, "the first one can be made first");
+    measure("Dashes, another one first");
+    for (let n = 0; n < 3; n++) await press("Later");
+    expect(on() === "Overview,Load,Rings,Processor", "the order did not come back: " + on());
     await choose("Studio");
     expect(one("#dash-why").textContent.includes("bytes more than the dial has"), "a dash that does not fit is not refused: " + one("#dash-why").textContent);
     await choose("Rings");
@@ -129,6 +136,7 @@
     measure("Dashes, with a new one");
     await press("Put on the dial");
     expect(on().endsWith("A long name for mine"), "it did not go on the dial: " + one("#dash-why").textContent);
+    measure("Dashes, one of one's own on the dial");
 
     // Changed while it is on the dial, copied, and deleted.
     await press("Change...");

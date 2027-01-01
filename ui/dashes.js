@@ -47,6 +47,8 @@ const [earlier, later] = [["Earlier", -1], ["Later", 1]].map(([text, by]) => das
   shown.splice(at + by, 0, l.name);
   sendDashes({ shown });
 }));
+// The first one is home: the dial goes to it by itself, and two presses bring it back.
+const makeFirst = dashAct("Make first", (l) => sendDashes({ shown: [l.name, ...onNow().filter((n) => n !== l.name)] }));
 const putOn = dashAct("Put on the dial", (l) => sendDashes({ shown: [...onNow(), l.name] }));
 const takeOff = dashAct("Take off the dial", (l) => sendDashes({ shown: onNow().filter((n) => n !== l.name) }));
 const changeDash = dashAct("Change...", (l) => openDraft(l, l.name));
@@ -73,7 +75,7 @@ function freeName(wanted) {
 const dashSheet = [
   make("div", { className: "between" }, make("h2", { textContent: "On the dial" }), dashRoom), onDial,
   make("h2", { textContent: "Not on the dial" }), offDial,
-  make("div", { className: "line", id: "dash-acts" }, putOn, takeOff, earlier, later, changeDash, copyDash, deleteDash), dashWhy,
+  make("div", { className: "line", id: "dash-acts" }, putOn, takeOff, makeFirst, earlier, later, changeDash, copyDash, deleteDash), dashWhy,
 ];
 function openDashes() {
   chosenDash = stageDash;
@@ -122,9 +124,9 @@ function drawGallery() {
 }
 function drawDashActs() {
   const l = lookOf(chosenDash), shown = onNow(), at = shown.indexOf(l.name);
-  for (const b of [earlier, later, takeOff]) b.hidden = !l.on;
+  for (const b of [makeFirst, earlier, later, takeOff]) b.hidden = !l.on;
   [putOn.hidden, putOn.disabled] = [l.on, !!l.why];
-  [earlier.disabled, later.disabled, takeOff.disabled] = [at === 0, at === shown.length - 1, shown.length === 1];
+  [makeFirst.disabled, earlier.disabled, later.disabled, takeOff.disabled] = [at === 0, at === 0, at === shown.length - 1, shown.length === 1];
   copyDash.disabled = newDash.disabled;
   changeDash.hidden = deleteDash.hidden = !l.own;
   dashWhy.textContent = l.why ? l.why + " Take one off first." : l.own ? "" : "This one comes with Cairn. Copy it to change it.";

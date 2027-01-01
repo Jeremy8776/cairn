@@ -121,8 +121,8 @@ program on the dial, see "Firmware".
 The **Dial** tab shows them live too. Under **Dashes** you choose which one is drawn there. It does not change the page on the dial.
 When the volume changes, it shows that for a moment, as the dial does while you turn it.
 
-**Change...** beside them opens all dashes. There you choose which ones are on the dial, five at most, and in which order. It says how much
-room is left. What does not fit is refused with the reason, and nothing is sent.
+**Change...** beside them opens all dashes. There you choose which ones are on the dial, five at most, and in which order. **Make first** puts
+one at the front, so that it is home. It says how much room is left. What does not fit is refused with the reason, and nothing is sent.
 
 **A dash of your own:** choose **New dash...**, or **Copy...** to start from one of Cairn's. Add numbers, labels, bars, rings, graphs and blocks,
 and Claude's name. Drag them on the dial, or move them with the arrow keys. A label can be any text of up to 24 letters. Saved dashes are in the
